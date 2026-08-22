@@ -32,8 +32,11 @@ gui/
 ├── static/fonts/          # 内置等宽字体 DejaVu Sans Mono（含许可证）
 ├── start.sh / start.bat   # 启动脚本
 ├── README-GUI.md          # 详细使用说明
-└── STYLE-GUIDE.md         # 界面风格规范
+├── STYLE-GUIDE.md         # 界面风格规范
+└── ART-RENDERING.md       # 【给其他 AI】字符画变扁/拉伸的原因与修复契约
 ```
+
+> 给其他 AI：改动本项目前请先读 `ART-RENDERING.md`（渲染比例红线）与 `STYLE-GUIDE.md`（风格契约）。
 
 ## 许可证
 
