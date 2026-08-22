@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chafa GUI — 字符画转换器</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <h1>Chafa <span>GUI</span></h1>
+  <p class="sub">图片 → Unicode 字符画 / 纯 ASCII 艺术 · 彩色 ANSI 预览 · 本地运行</p>
+</header>
+
+<main>
+  <section class="panel left">
+    <div class="dropzone" id="dropzone">
+      <input type="file" id="fileInput" hidden accept="image/*">
+      <div class="dz-inner">
+        <div class="dz-icon">▲</div>
+        <p>拖拽图片到这里，或 <span class="link">点击选择文件</span></p>
+        <p class="dz-hint" id="fileInfo">支持 jpg/png/webp/gif/bmp/svg/avif/tiff 等</p>
+      </div>
+      <img id="thumb" hidden alt="预览">
+    </div>
+
+    <div class="options" id="options"></div>
+
+    <button id="convertBtn" class="btn primary" disabled>开始转换</button>
+  </section>
+
+  <section class="panel right">
+    <div class="progress-area" id="progressArea" hidden>
+      <div class="bar"><div class="bar-fill" id="barFill"></div></div>
+      <div class="status-row">
+        <span id="statusText">排队中…</span>
+        <span id="progressPct">0%</span>
+      </div>
+      <pre class="log" id="logBox"></pre>
+    </div>
+
+    <div class="result-area" id="resultArea" hidden>
+      <div class="result-head">
+        <h2 id="resultTitle">转换结果</h2>
+        <div class="result-actions">
+          <button class="btn small" id="copyBtn" hidden>⧉ 复制纯文本</button>
+          <a class="btn small" id="plainDownloadBtn" download hidden>⬇ 纯文本</a>
+          <a class="btn small" id="downloadBtn" download hidden>⬇ ANSI</a>
+        </div>
+      </div>
+      <div class="art-wrap">
+        <pre id="artPreview"></pre>
+      </div>
+      <details class="cmd-wrap">
+        <summary>查看执行的命令</summary>
+        <pre class="cmd" id="cmdBox"></pre>
+      </details>
+    </div>
+
+    <div class="empty" id="emptyHint">
+      <div class="empty-icon">🎨</div>
+      <p>选择图片并配置参数，点击「开始转换」生成 Unicode / ASCII 字符画</p>
+    </div>
+  </section>
+</main>
+
+<footer>Chafa GUI · 基于 <a href="https://github.com/hpjansson/chafa" target="_blank" rel="noopener">hpjansson/chafa</a> · LGPL-3.0</footer>
+<script src="/static/app.js"></script>
+</body>
+</html>
